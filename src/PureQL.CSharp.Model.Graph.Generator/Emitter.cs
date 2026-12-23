@@ -18,10 +18,9 @@ internal sealed class Emitter(ModelCatalog catalog, string modelVersion)
 
     public static string VersionOf(Assembly model)
     {
-        string version =
-            model
-                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
-                ?.InformationalVersion
+        string version = model
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion
             ?? model.GetName().Version!.ToString();
         int metadata = version.IndexOf('+', StringComparison.Ordinal);
         return metadata < 0 ? version : version[..metadata];

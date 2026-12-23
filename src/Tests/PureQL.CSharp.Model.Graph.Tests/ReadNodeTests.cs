@@ -44,10 +44,8 @@ public sealed record ReadNodeTests
     {
         IReadNode child = new ReadNode("Child", Properties, Children());
 
-        ReadNode node = new ReadNode(
-            "Parent",
-            Properties,
-            type => type == "Values" ? [child] : null
+        ReadNode node = new ReadNode("Parent", Properties, type =>
+            type == "Values" ? [child] : null
         );
 
         Assert.Equal([child], node.Children("Values"));

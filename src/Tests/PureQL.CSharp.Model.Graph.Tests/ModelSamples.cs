@@ -205,11 +205,10 @@ internal static class ModelSamples
         Type[] wanted = [.. candidates.Where(c => DeclaredType(c)?.Nullable == nullable)];
         wanted = wanted.Length > 0 ? wanted : candidates;
         string?[] names = [parent?.Name, NaturalType(union)];
-        Type pick =
-            names
-                .Where(n => n is not null)
-                .Select(n => wanted.FirstOrDefault(c => DeclaredType(c)?.Name == n))
-                .FirstOrDefault(c => c is not null)
+        Type pick = names
+            .Where(n => n is not null)
+            .Select(n => wanted.FirstOrDefault(c => DeclaredType(c)?.Name == n))
+            .FirstOrDefault(c => c is not null)
             ?? wanted[0];
         return Wrap(union, Create(pick, false));
     }
