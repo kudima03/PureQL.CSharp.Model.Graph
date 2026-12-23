@@ -69,13 +69,11 @@ public sealed record GraphReadsTests
             ("null", null)
         );
 
-        AssertRejected(
-            "The LiteralInteger node has no 'absent' property.",
-            () => GraphReads.Integer(node, "absent")
+        AssertRejected("The LiteralInteger node has no 'absent' property.", () =>
+            GraphReads.Integer(node, "absent")
         );
-        AssertRejected(
-            "The LiteralInteger node has no 'null' property.",
-            () => GraphReads.String(node, "null")
+        AssertRejected("The LiteralInteger node has no 'null' property.", () =>
+            GraphReads.String(node, "null")
         );
         AssertRejected(
             "The 'value' property of the LiteralInteger node is 'five', not an integer.",
@@ -85,24 +83,21 @@ public sealed record GraphReadsTests
             "The 'value' property of the LiteralInteger node is 'five', not a boolean.",
             () => GraphReads.Boolean(node, "value")
         );
-        AssertRejected(
-            "is 'five', not a decimal.",
-            () => GraphReads.Decimal(node, "value")
+        AssertRejected("is 'five', not a decimal.", () =>
+            GraphReads.Decimal(node, "value")
         );
         AssertRejected("is 'five', not a uuid.", () => GraphReads.Uuid(node, "value"));
         AssertRejected("is 'five', not a date.", () => GraphReads.Date(node, "value"));
         AssertRejected("is 'five', not a time.", () => GraphReads.Time(node, "value"));
-        AssertRejected(
-            "is 'five', not a datetime.",
-            () => GraphReads.Datetime(node, "value")
+        AssertRejected("is 'five', not a datetime.", () =>
+            GraphReads.Datetime(node, "value")
         );
         AssertRejected(
             "The 'list' property of the LiteralInteger node is 'a,b', not a list.",
             () => GraphReads.Strings(node, "list")
         );
-        AssertRejected(
-            "The LiteralInteger node has no 'absent' property.",
-            () => GraphReads.Integers(node, "absent")
+        AssertRejected("The LiteralInteger node has no 'absent' property.", () =>
+            GraphReads.Integers(node, "absent")
         );
         AssertRejected(
             "Item 1 of the 'items' property of the LiteralInteger node is null, not an "
@@ -148,9 +143,8 @@ public sealed record GraphReadsTests
         );
         Assert.Empty(GraphReads.ManyOptional(node, "Empty", "empty", n => n.Label)!);
         Assert.Null(GraphReads.ManyOptional(node, "None", "none", n => n.Label));
-        AssertRejected(
-            "The Parent node has no 'None' relationship.",
-            () => GraphReads.Child(node, "None")
+        AssertRejected("The Parent node has no 'None' relationship.", () =>
+            GraphReads.Child(node, "None")
         );
         AssertRejected(
             "The Parent node has 2 'Two' relationships, where one is expected.",

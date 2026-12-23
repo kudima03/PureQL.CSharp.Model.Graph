@@ -27,9 +27,8 @@ public sealed record GraphBuilderTests
             graph.Nodes[0].Properties.Keys
         );
         Assert.Equal(QueryId.ToString(), graph.Nodes[0].Properties[GraphProperties.Id]);
-        Assert.All(
-            graph.Nodes,
-            n => Assert.Equal(QueryId.ToString(), n.Properties[GraphProperties.QueryId])
+        Assert.All(graph.Nodes, n =>
+            Assert.Equal(QueryId.ToString(), n.Properties[GraphProperties.QueryId])
         );
         Assert.False(graph.Nodes[1].Properties.ContainsKey(GraphProperties.Id));
         Assert.Equal([new WrittenRelationship(0, 1, "Where", null)], graph.Relationships);
@@ -122,41 +121,32 @@ public sealed record GraphBuilderTests
         GraphBuilder builder = new GraphBuilder(QueryId);
         int node = builder.Add("FieldString");
 
-        AssertMissing(
-            "The FieldString has no source",
-            () => builder.Set(node, "source", (string?)null)
+        AssertMissing("The FieldString has no source", () =>
+            builder.Set(node, "source", (string?)null)
         );
-        AssertMissing(
-            "has no distinctBy:",
-            () => builder.Set(node, "distinctBy", (IEnumerable<string>?)null)
+        AssertMissing("has no distinctBy:", () =>
+            builder.Set(node, "distinctBy", (IEnumerable<string>?)null)
         );
-        AssertMissing(
-            "has no distinctBy item",
-            () => builder.Set(node, "distinctBy", ["a", null!])
+        AssertMissing("has no distinctBy item", () =>
+            builder.Set(node, "distinctBy", ["a", null!])
         );
-        AssertMissing(
-            "has no value",
-            () => builder.Set(node, "value", (IEnumerable<long>?)null)
+        AssertMissing("has no value", () =>
+            builder.Set(node, "value", (IEnumerable<long>?)null)
         );
-        AssertMissing(
-            "has no value",
-            () => builder.Set(node, "value", (IEnumerable<bool>?)null)
+        AssertMissing("has no value", () =>
+            builder.Set(node, "value", (IEnumerable<bool>?)null)
         );
-        AssertMissing(
-            "has no value",
-            () => builder.Set(node, "value", (IEnumerable<decimal>?)null)
+        AssertMissing("has no value", () =>
+            builder.Set(node, "value", (IEnumerable<decimal>?)null)
         );
-        AssertMissing(
-            "has no pagination",
-            () => builder.Link(node, "Pagination", "pagination", (string?)null, Leaf)
+        AssertMissing("has no pagination", () =>
+            builder.Link(node, "Pagination", "pagination", (string?)null, Leaf)
         );
-        AssertMissing(
-            "has no select:",
-            () => builder.Many(node, "Select", "select", (IEnumerable<string>?)null, Leaf)
+        AssertMissing("has no select:", () =>
+            builder.Many(node, "Select", "select", (IEnumerable<string>?)null, Leaf)
         );
-        AssertMissing(
-            "has no select item",
-            () => builder.Many<string>(node, "Select", "select", [null!], Leaf)
+        AssertMissing("has no select item", () =>
+            builder.Many<string>(node, "Select", "select", [null!], Leaf)
         );
         Assert.Equal("The Where holds no value.", GraphBuilder.Empty("Where").Message);
     }

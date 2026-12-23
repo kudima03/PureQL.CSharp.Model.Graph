@@ -250,9 +250,9 @@ internal sealed class ModelCatalog
                 throw new InvalidOperationException($"{type}.{name} is reserved.");
             }
 
-            PropertyInfo property =
-                type.GetProperty(char.ToUpperInvariant(name[0]) + name[1..])
-                ?? throw new InvalidOperationException($"{type} has no property {name}.");
+            PropertyInfo property = type.GetProperty(
+                char.ToUpperInvariant(name[0]) + name[1..]
+            ) ?? throw new InvalidOperationException($"{type} has no property {name}.");
             properties.Add(Property(type, parameter, property.Name));
         }
 
@@ -265,8 +265,7 @@ internal sealed class ModelCatalog
         string name
     )
     {
-        Type type =
-            Nullable.GetUnderlyingType(parameter.ParameterType)
+        Type type = Nullable.GetUnderlyingType(parameter.ParameterType)
             ?? parameter.ParameterType;
         bool optional = parameter.HasDefaultValue && (parameter.DefaultValue is null);
         Type? item = ItemOf(type);

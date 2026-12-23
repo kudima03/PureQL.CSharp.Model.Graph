@@ -115,20 +115,17 @@ public sealed record MalformedGraphTests
             ("Take", TestNodes.Of("ParamString", ("param", "take")))
         );
 
-        AssertRejected(
-            "A ParamString node cannot be read as a PaginationTake",
-            () => GraphMapping.ReadPagination(wrong)
+        AssertRejected("A ParamString node cannot be read as a PaginationTake", () =>
+            GraphMapping.ReadPagination(wrong)
         );
-        AssertRejected(
-            "A ParamString node cannot be read as a PaginationSkip",
-            () =>
-                GraphMapping.ReadPagination(
-                    TestNodes.With(
-                        "Pagination",
-                        [("take", 1L)],
-                        ("Skip", TestNodes.Of("ParamString", ("param", "skip")))
-                    )
+        AssertRejected("A ParamString node cannot be read as a PaginationSkip", () =>
+            GraphMapping.ReadPagination(
+                TestNodes.With(
+                    "Pagination",
+                    [("take", 1L)],
+                    ("Skip", TestNodes.Of("ParamString", ("param", "skip")))
                 )
+            )
         );
         AssertRejected(
             "The 'skip' property of the Pagination node is 'zero', not an integer.",
@@ -166,69 +163,58 @@ public sealed record MalformedGraphTests
                     TestNodes.With("SubqueryRows", [("name", "tiers")], ("Rows", item))
                 )
         );
-        AssertRejected(
-            "The List node has no 'alias' property.",
-            () =>
-                GraphMapping.ReadSubqueryRows(
-                    TestNodes.With(
-                        "SubqueryRows",
-                        [("name", "tiers")],
-                        (
-                            "Rows",
-                            TestNodes.With(
-                                GraphLabels.List,
-                                [],
-                                ("Rows", TestNodes.Of(GraphLabels.List))
-                            )
+        AssertRejected("The List node has no 'alias' property.", () =>
+            GraphMapping.ReadSubqueryRows(
+                TestNodes.With(
+                    "SubqueryRows",
+                    [("name", "tiers")],
+                    (
+                        "Rows",
+                        TestNodes.With(
+                            GraphLabels.List,
+                            [],
+                            ("Rows", TestNodes.Of(GraphLabels.List))
                         )
                     )
                 )
+            )
         );
     }
 
     [Fact]
     public void AQueryWithoutAValueIsNotWritten()
     {
-        AssertRejected(
-            "The PureQLQuery holds no value.",
-            () => QueryGraphs.Of(default, Id)
+        AssertRejected("The PureQLQuery holds no value.", () =>
+            QueryGraphs.Of(default, Id)
         );
-        AssertRejected(
-            "The FromEntity has no entity",
-            () =>
-                QueryGraphs.Of(
-                    new PureQLQuery(
-                        new MainPlainQueryWithoutPagination(
-                            new From(new FromEntity(null!)),
-                            []
-                        )
-                    ),
-                    Id
-                )
+        AssertRejected("The FromEntity has no entity", () =>
+            QueryGraphs.Of(
+                new PureQLQuery(
+                    new MainPlainQueryWithoutPagination(
+                        new From(new FromEntity(null!)),
+                        []
+                    )
+                ),
+                Id
+            )
         );
-        AssertRejected(
-            "The SubqueryRows has no rows item",
-            () =>
-                GraphMapping.WriteSubqueryRows(
-                    new GraphBuilder(Id),
-                    new SubqueryRows("tiers", [null!])
-                )
+        AssertRejected("The SubqueryRows has no rows item", () =>
+            GraphMapping.WriteSubqueryRows(
+                new GraphBuilder(Id),
+                new SubqueryRows("tiers", [null!])
+            )
         );
-        AssertRejected(
-            "The SubqueryRows has no rows",
-            () =>
-                GraphMapping.WriteSubqueryRows(
-                    new GraphBuilder(Id),
-                    new SubqueryRows("tiers", null!)
-                )
+        AssertRejected("The SubqueryRows has no rows", () =>
+            GraphMapping.WriteSubqueryRows(
+                new GraphBuilder(Id),
+                new SubqueryRows("tiers", null!)
+            )
         );
-        AssertRejected(
-            "The PaginationSkip holds no value.",
-            () =>
-                GraphMapping.WritePagination(
-                    new GraphBuilder(Id),
-                    new Pagination(default(PaginationSkip), new PaginationTake(1L))
-                )
+        AssertRejected("The PaginationSkip holds no value.", () =>
+            GraphMapping.WritePagination(
+                new GraphBuilder(Id),
+                new Pagination(default(PaginationSkip), new PaginationTake(1L))
+            )
         );
     }
 
@@ -240,18 +226,15 @@ public sealed record MalformedGraphTests
             .MappedTypes()
             .Single(t => t.FullName == typeName);
 
-        AssertRejected(
-            $"A Foreign node cannot be read as a {union.Name}",
-            () => Invoke(ModelRoundTripTests.Reader(union), TestNodes.Of("Foreign"))
+        AssertRejected($"A Foreign node cannot be read as a {union.Name}", () =>
+            Invoke(ModelRoundTripTests.Reader(union), TestNodes.Of("Foreign"))
         );
-        AssertRejected(
-            $"The {union.Name} holds no value.",
-            () =>
-                Invoke(
-                    ModelRoundTripTests.Writer(union),
-                    new GraphBuilder(Id),
-                    Activator.CreateInstance(union)
-                )
+        AssertRejected($"The {union.Name} holds no value.", () =>
+            Invoke(
+                ModelRoundTripTests.Writer(union),
+                new GraphBuilder(Id),
+                Activator.CreateInstance(union)
+            )
         );
     }
 
@@ -290,9 +273,8 @@ public sealed record MalformedGraphTests
                 () =>
                     Invoke(read, TestNodes.Of("Some", ("name", "Unknown")), "name", null)
             );
-            AssertRejected(
-                "The Some node has no 'name' property.",
-                () => Invoke(read, TestNodes.Of("Some"), "name", null)
+            AssertRejected("The Some node has no 'name' property.", () =>
+                Invoke(read, TestNodes.Of("Some"), "name", null)
             );
         }
     }

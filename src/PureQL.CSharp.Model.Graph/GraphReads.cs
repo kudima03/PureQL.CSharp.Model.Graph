@@ -261,8 +261,8 @@ internal static class GraphReads
         string expected
     )
     {
-        object value =
-            node.Properties.GetValueOrDefault(name) ?? throw Missing(node, name);
+        object value = node.Properties.GetValueOrDefault(name)
+            ?? throw Missing(node, name);
         return read(value, out T result) ? result : throw NotA(node, name, expected);
     }
 
@@ -273,8 +273,8 @@ internal static class GraphReads
         string expected
     )
     {
-        object value =
-            node.Properties.GetValueOrDefault(name) ?? throw Missing(node, name);
+        object value = node.Properties.GetValueOrDefault(name)
+            ?? throw Missing(node, name);
         if (!GraphValues.TryList(value, out IEnumerable items))
         {
             throw NotA(node, name, "a list");
